@@ -5,7 +5,6 @@ resource "aws_vpc" "main" {
 
   tags = {
     Name = "${var.project_name}-${var.environment}-vpc"
-    ManagedBy = "Terraform"
   }
 }
 
@@ -16,12 +15,11 @@ resource "aws_subnet" "public" {
 
   tags = {
     Name = "${var.project_name}-${var.environment}-subnet"
-    ManagedBy = "Terraform"
   }
 }
 
 resource "aws_security_group" "web_sg" {
-  name        = "${var.project_name}-${var.environment}-sg"
+  name        = "iacm-migration-stack-MySecurityGroup-dNBVICTALlUG"
   description = "Allow HTTP and SSH"
   vpc_id      = aws_vpc.main.id
 
@@ -38,9 +36,14 @@ resource "aws_security_group" "web_sg" {
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
 
   tags = {
     Name = "${var.project_name}-${var.environment}-sg"
-    ManagedBy = "Terraform"
   }
 }
